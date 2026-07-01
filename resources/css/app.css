@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   Custom Premium Scrollbar
+   ============================================ */
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent; /* slate-300 and transparent track */
+}
+
+/* Webkit (Chrome, Edge, Safari, Opera) */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+::-webkit-scrollbar-track {
+    background: transparent; 
+}
+::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1; /* slate-300 */
+    border-radius: 9999px;
+    border: 4px solid rgba(0, 0, 0, 0); /* Used to create padding/margin effect */
+    background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+    background-color: #94a3b8; /* slate-400 */
+    border: 3px solid rgba(0, 0, 0, 0);
+}
+/* ============================================
+   SweetAlert2 x DaisyUI Compatibility Fix
+   DaisyUI applies aggressive button resets via
+   :where(button) that strip background-color,
+   color, border etc. from Swal buttons.
+   Only override visual properties, NOT display.
+   ============================================ */
+
+.swal2-container button.swal2-styled {
+    color: #fff !important;
+    font-weight: 600 !important;
+    font-size: 0.875rem !important;
+    padding: 0.6rem 1.5rem !important;
+    border: none !important;
+    border-radius: 0.5rem !important;
+    cursor: pointer !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    min-height: auto !important;
+    height: auto !important;
+    line-height: 1.5 !important;
+    font-family: inherit !important;
+    animation: none !important;
+    transition: filter 0.2s, transform 0.15s, box-shadow 0.2s !important;
+}
+
+.swal2-container button.swal2-styled.swal2-confirm {
+    background-color: #3085d6 !important;
+    box-shadow: 0 2px 8px rgba(48, 133, 214, 0.3) !important;
+}
+.swal2-container button.swal2-styled.swal2-confirm:hover {
+    filter: brightness(1.08) !important;
+    transform: translateY(-1px) !important;
+}
+
+.swal2-container button.swal2-styled.swal2-cancel {
+    background-color: #94a3b8 !important;
+    box-shadow: 0 2px 8px rgba(148, 163, 184, 0.3) !important;
+}
+.swal2-container button.swal2-styled.swal2-cancel:hover {
+    filter: brightness(0.93) !important;
+    transform: translateY(-1px) !important;
+}
+
+.swal2-container button.swal2-styled.swal2-deny {
+    background-color: #dc2626 !important;
+}
+
+.swal2-container button.swal2-close {
+    color: #9ca3af !important;
+    background: transparent !important;
+    border: none !important;
+    font-size: 2rem !important;
+    cursor: pointer !important;
+}
+.swal2-container button.swal2-close:hover {
+    color: #374151 !important;
+}
+
+/* Ensure hidden Swal buttons STAY hidden */
+.swal2-container .swal2-styled.swal2-deny[style*="display: none"],
+.swal2-container .swal2-styled.swal2-cancel[style*="display: none"],
+.swal2-container .swal2-styled[style*="display: none"] {
+    display: none !important;
+}
